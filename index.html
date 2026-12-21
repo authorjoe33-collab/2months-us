@@ -10,7 +10,7 @@
 :root{--pink:#f5c9d9;--lav:#ded4fa;--blue:#d4eaff;--yellow:#fff0b9;--sage:#dcebd8;--ink:#55465d;--paper:#fffaf3}
 *{box-sizing:border-box}
 body{margin:0;background:#f8eaf0;color:var(--ink);font-family:'DM Sans',sans-serif}
-button{font:inherit;cursor:pointer;border:0}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;pointer-events:auto;position:relative;z-index:3}
 #musicBar{position:sticky;top:0;z-index:100;background:#fffaf3ee;backdrop-filter:blur(12px);padding:10px 14px;border-bottom:1px solid #ead9e4}
 .musicTop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
 .musicTop strong{font:20px Kalam}
@@ -21,7 +21,8 @@ main{max-width:680px;margin:auto;padding:18px 14px 70px}
 .page.active{display:block;animation:pageIn .5s ease}
 @keyframes pageIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 .paper{background:var(--paper);border:1px solid #eadce1;border-radius:22px;padding:25px 19px;box-shadow:0 10px 30px #80607915;position:relative;overflow:hidden}
-.paper:before{content:"";position:absolute;inset:9px;border:1px dashed #e8cbd8;border-radius:16px;pointer-events:none}
+.paper:before{content:"";position:absolute;inset:9px;border:1px dashed #e8cbd8;border-radius:16px;pointer-events:none;z-index:0}
+.paper>*{position:relative;z-index:1}
 h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
 h1{font-size:clamp(35px,9vw,54px);line-height:1.08;margin:12px 0}
 h2{font-size:29px;margin:8px 0 12px}
@@ -30,7 +31,7 @@ p{line-height:1.75;font-size:14px}
 .hand{font-family:'Kalam',cursive}
 .center{text-align:center}
 .kicker{letter-spacing:2px;text-transform:uppercase;font-size:10px;color:#a17e9c;font-weight:700}
-.btn{background:#987bb7;color:white;border-radius:30px;padding:12px 20px;font-weight:700;box-shadow:0 5px 12px #8e72ad30;margin:4px;transition:.2s}
+.btn{background:#987bb7;color:white;border-radius:30px;padding:12px 20px;font-weight:700;box-shadow:0 5px 12px #8e72ad30;margin:4px;transition:.2s;min-height:44px}
 .btn:active{transform:scale(.96)}
 .btn.light{background:#f6d9e5;color:#775a75}
 .btn.blue{background:#8ca9c9}
@@ -39,7 +40,7 @@ p{line-height:1.75;font-size:14px}
 .tape{height:18px;width:76px;background:#f3d3dfaa;position:absolute;top:5px;left:calc(50% - 38px);transform:rotate(-5deg)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tile{background:white;border:1px solid #eee0e8;border-radius:17px;padding:14px;text-align:center;box-shadow:0 5px 15px #75506b0d}
-.tile button{background:none;color:inherit;width:100%;height:100%}
+.tile button{background:none;color:inherit;width:100%;height:100%;min-height:100px}
 .tile.locked{opacity:.4;filter:grayscale(.6)}
 .tile .symbol{font-size:28px;margin:6px}
 .tile h3{font-size:16px;margin:5px}
@@ -54,7 +55,7 @@ p{line-height:1.75;font-size:14px}
 .chatPhoto{width:100%;border-radius:12px;display:block;background:#f4e7ef;min-height:100px;object-fit:contain}
 .memory{background:#fff;border-radius:17px;padding:12px;margin:12px 0;box-shadow:0 4px 13px #76516b12}
 .envelopes{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.env{background:#f6dce8;padding:18px 8px;border-radius:14px;text-align:center;color:#795d7b;border:1px solid #edc5d7;width:100%}
+.env{background:#f6dce8;padding:18px 8px;border-radius:14px;text-align:center;color:#795d7b;border:1px solid #edc5d7;width:100%;min-height:90px}
 .env.opened{background:#fff1c9}
 .env .seal{font-size:25px}
 .letterText{display:none;background:#fff9e9;padding:16px;border-radius:12px;margin-top:9px;font:15px/1.8 Kalam;white-space:pre-line}
@@ -63,12 +64,12 @@ p{line-height:1.75;font-size:14px}
 .gift.pinkgift{background:#f9e6ed}
 .gift img{width:100%;max-height:260px;object-fit:contain;border-radius:14px;background:#fff9f8}
 .jarNotes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
-.jarNote{background:#fff;padding:8px;border-radius:12px;display:none}
+.jarNote{background:#fff;border-radius:12px;padding:8px;display:none}
 .jarNote img{width:100%;height:150px;object-fit:contain;background:#fff8ed;border-radius:8px}
 .jarNote p{font-family:Kalam;margin:5px}
 .noteBox{background:#fff;padding:14px;border-radius:15px;margin:10px 0;font-family:Kalam;line-height:1.7}
 .archiveObjects{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.archiveObjects button{background:#e5dcfa;border-radius:14px;padding:16px 5px;color:#665477;font-size:12px}
+.archiveObjects button{background:#e5dcfa;border-radius:14px;padding:16px 5px;color:#665477;font-size:12px;min-height:55px}
 .hiddenNote{display:none;margin-top:10px;background:#fff4d7;border-radius:12px;padding:13px;font-family:Kalam}
 .scratchGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .scratchCard{height:160px;position:relative;background:#fff7e9;border-radius:14px;overflow:hidden;border:1px solid #e8d5c8;touch-action:none}
@@ -84,7 +85,7 @@ p{line-height:1.75;font-size:14px}
 .finalLetter{background:#fff9e9;padding:24px;border-radius:5px;box-shadow:0 8px 25px #72556a20;font:16px/2 Kalam;white-space:pre-line;transform-origin:top;animation:unfold 1.4s ease}
 @keyframes unfold{from{transform:perspective(600px) rotateX(-80deg);opacity:0}to{transform:none;opacity:1}}
 .sky{background:linear-gradient(#25254d,#635a87,#b18bad);color:white;border-radius:20px;padding:30px 15px;overflow:hidden;position:relative}
-.sky:after{content:"";position:absolute;inset:0;background-image:radial-gradient(white 1px,transparent 1px);background-size:35px 35px;animation:stars 12s linear infinite}
+.sky:after{content:"";position:absolute;inset:0;background-image:radial-gradient(white 1px,transparent 1px);background-size:35px 35px;animation:stars 12s linear infinite;pointer-events:none}
 @keyframes stars{to{background-position:70px 70px}}
 .bottomNav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:20px;flex-wrap:wrap}
 @media(min-width:600px){main{padding-top:25px}.paper{padding:32px}.grid{gap:16px}}
@@ -103,7 +104,6 @@ p{line-height:1.75;font-size:14px}
 
 <main>
 
-<!-- 1. INVITATION -->
 <section class="page active" id="p0">
  <div class="paper center">
   <div class="tape"></div>
@@ -128,7 +128,6 @@ p{line-height:1.75;font-size:14px}
  </div>
 </section>
 
-<!-- 2. DIARY INDEX -->
 <section class="page" id="p1">
  <div class="paper">
   <div class="center"><span class="kicker">A little scrapbook</span><h2>Apni chhoti si duniya</h2><p class="hand">Har page ke peeche ek yaad chhupi hai....</p></div>
@@ -139,7 +138,6 @@ p{line-height:1.75;font-size:14px}
  </div>
 </section>
 
-<!-- 3. OUR BEGINNING -->
 <section class="page" id="p2">
  <div class="paper">
   <span class="kicker">Chapter one</span><h2>Our Beginning</h2>
@@ -153,7 +151,6 @@ p{line-height:1.75;font-size:14px}
  </div>
 </section>
 
-<!-- 4. LITTLE MOMENTS -->
 <section class="page" id="p3">
  <div class="paper">
   <span class="kicker">Chapter two</span><h2>Little Moments</h2>
@@ -165,7 +162,6 @@ p{line-height:1.75;font-size:14px}
  </div>
 </section>
 
-<!-- 5. GALLERY -->
 <section class="page" id="p4">
  <div class="paper">
   <span class="kicker">Chapter three</span><h2>Our Little Gallery</h2>
@@ -182,7 +178,6 @@ p{line-height:1.75;font-size:14px}
  </div>
 </section>
 
-<!-- 6. TEN LETTERS -->
 <section class="page" id="p5">
  <div class="paper">
   <span class="kicker">Chapter four</span><h2>Ten Little Letters</h2>
@@ -192,34 +187,26 @@ p{line-height:1.75;font-size:14px}
  </div>
 </section>
 
-<!-- 7. GIFT SHOP -->
 <section class="page" id="p6">
  <div class="paper">
   <span class="kicker">Chapter five</span><h2>The Magical Gift Shop</h2>
   <p class="hand">Teen mystery gifts. Har ek ke andar ek chhota surprise.</p>
-
   <div class="gift">
    <span class="sticker">Cloud Shelf</span>
    <h3>Digital Bouquet</h3>
    <p>Ye bouquet tere liye. Isse kholne ke liye neeche tap kar.</p>
    <img src="bouquet.jpg" alt="Your bouquet">
    <button class="btn" id="bouquetBtn" onclick="revealBouquet()">Bouquet ka note kholo</button>
-   <div class="hiddenNote" id="bouquetNote">
-    <p class="hand">Ek bouquet jo kabhi murjhayega nahi.... bilkul waise hi jaise kuch memories time ke saath aur pyaari ho jaati hain. Ye chhota sa gift meri taraf se tere liye.</p>
-   </div>
+   <div class="hiddenNote" id="bouquetNote"><p class="hand">Ek bouquet jo kabhi murjhayega nahi.... bilkul waise hi jaise kuch memories time ke saath aur pyaari ho jaati hain. Ye chhota sa gift meri taraf se tere liye.</p></div>
   </div>
-
   <div class="gift bluegift">
    <span class="sticker">Starlight Shelf</span>
    <h3>Little Music Box</h3>
    <div id="musicBoxArt" style="font-size:54px;padding:18px">♫</div>
    <p>Ek chhota sa music box, jisme har note ke saath ek thought hai.</p>
    <button class="btn blue" id="musicBoxBtn" onclick="openMusicBox()">Music box kholo</button>
-   <div class="hiddenNote" id="musicBoxNote">
-    <p class="hand">Agar apni conversations ka soundtrack hota na, toh usmein random hasi, thodi si nok-jhok aur bohot saari teri yaadein hoti. Playlist upar hai — apna favourite gaana chala lena.</p>
-   </div>
+   <div class="hiddenNote" id="musicBoxNote"><p class="hand">Agar apni conversations ka soundtrack hota na, toh usmein random hasi, thodi si nok-jhok aur bohot saari teri yaadein hoti. Playlist upar hai — apna favourite gaana chala lena.</p></div>
   </div>
-
   <div class="gift pinkgift">
    <span class="sticker">Mischief Shelf</span>
    <h3>Memory Jar</h3>
@@ -238,36 +225,18 @@ p{line-height:1.75;font-size:14px}
  </div>
 </section>
 
-<!-- 8. SOUNDTRACK -->
 <section class="page" id="p7">
  <div class="paper">
   <span class="kicker">Chapter six</span><h2>Our Soundtrack</h2>
   <p class="hand">you, in every little song ♡</p>
   <p>Har gaane mein thoda sa pyaar, thodi si shararat aur kahin na kahin tu.... ♡</p>
-  <div class="noteBox">
-   <strong>Hindi side</strong>
-   <p>01. Samjho Naa — Aditya Rikhari<br>
-   02. Sahiba — Aditya Rikhari<br>
-   03. Husn — Anuv Jain<br>
-   04. Jo Tum Mere Ho — Anuv Jain<br>
-   05. Iraaday — Abdul Hannan, Rovalio<br>
-   06. Wishes — Hasan Raheem, Umair</p>
-  </div>
-  <div class="noteBox">
-   <strong>English side</strong>
-   <p>07. I Wanna Be Yours — Arctic Monkeys<br>
-   08. Those Eyes — New West<br>
-   09. Apocalypse — Cigarettes After Sex<br>
-   10. Best Part — Daniel Caesar ft. H.E.R.<br>
-   11. Glue Song — beabadoobee<br>
-   12. Until I Found You — Stephen Sanchez</p>
-  </div>
+  <div class="noteBox"><strong>Hindi side</strong><p>01. Samjho Naa — Aditya Rikhari<br>02. Sahiba — Aditya Rikhari<br>03. Husn — Anuv Jain<br>04. Jo Tum Mere Ho — Anuv Jain<br>05. Iraaday — Abdul Hannan, Rovalio<br>06. Wishes — Hasan Raheem, Umair</p></div>
+  <div class="noteBox"><strong>English side</strong><p>07. I Wanna Be Yours — Arctic Monkeys<br>08. Those Eyes — New West<br>09. Apocalypse — Cigarettes After Sex<br>10. Best Part — Daniel Caesar ft. H.E.R.<br>11. Glue Song — beabadoobee<br>12. Until I Found You — Stephen Sanchez</p></div>
   <p class="hand center">Playlist upar pinned hai. Gaana chala ke is page ko padhna.</p>
   <div class="center"><button class="btn light" onclick="completePage(5)">Ye soundtrack bhi save kar liya</button></div>
  </div>
 </section>
 
-<!-- 9. SECRET ARCHIVE + SCRATCH CARDS -->
 <section class="page" id="p8">
  <div class="paper">
   <span class="kicker">Chapter seven</span><h2>The Secret Archive</h2>
@@ -289,7 +258,6 @@ p{line-height:1.75;font-size:14px}
  </div>
 </section>
 
-<!-- 10. FINAL SURPRISE -->
 <section class="page" id="p9">
  <div class="paper center">
   <span class="kicker">The last chapter</span>
@@ -340,34 +308,32 @@ Your favourite troublemaker.</div>
  <span class="small" id="pageCounter"></span>
  <button class="btn light" id="nextButton" onclick="goNext()">Next page</button>
 </div>
-
 </main>
 
 <script>
-const titles=[
-"The Invitation","Diary Index","Our Beginning","Little Moments",
-"Our Little Gallery","Ten Little Letters","The Magical Gift Shop",
-"Our Soundtrack","The Secret Archive","The Final Surprise"
-];
+"use strict";
+
+const titles=["The Invitation","Diary Index","Our Beginning","Little Moments","Our Little Gallery","Ten Little Letters","The Magical Gift Shop","Our Soundtrack","The Secret Archive","The Final Surprise"];
 const symbols=["✉","✦","♡","❀","▧","✉","◇","♫","☾","★"];
-let current=0;
-let unlocked=2;
+let current=0,unlocked=2;
 let stars=Array(7).fill(false);
-let lettersOpened=0;
-let jarIndex=0;
+let lettersOpened=0,jarIndex=0,scratchRevealed=0;
 let giftsDone={bouquet:false,music:false,jar:false};
-let scratchRevealed=0;
 let completed=Array(10).fill(false);
 
 function go(n){
- if(n===0||n===1||n<=unlocked){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById("p"+n).classList.add("active");
-  current=n;
-  window.scrollTo({top:0,behavior:"smooth"});
-  updateNavigation();
-  if(n===1)renderIndex();
- }
+ n=Number(n);
+ if(!Number.isInteger(n)||n<0||n>9)return;
+ if(n!==0&&n!==1&&n>unlocked)return;
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=document.getElementById("p"+n);
+ if(!target)return;
+ target.classList.add("active");
+ current=n;
+ window.scrollTo(0,0);
+ updateNavigation();
+ if(n===1)renderIndex();
+ if(n===8)resizeScratchCanvases();
 }
 function updateNavigation(){
  const nav=document.getElementById("bottomNav");
@@ -378,19 +344,16 @@ function updateNavigation(){
 }
 function goNext(){
  if(current===8){if(completed[8])go(9);return}
- if(current>=2&&current<=7){
-  if(!completed[current])return;
-  go(current+1);
- }
+ if(current>=2&&current<=7&&completed[current])go(current+1);
 }
 function completePage(starIndex){
- if(!completed[current]){
-  completed[current]=true;
-  stars[starIndex]=true;
-  unlocked=Math.max(unlocked,current+1);
-  updateStars();
-  renderIndex();
- }
+ if(current<2||current>8)return;
+ if(completed[current]){goNext();return}
+ completed[current]=true;
+ stars[starIndex]=true;
+ unlocked=Math.max(unlocked,current+1);
+ updateStars();
+ renderIndex();
  goNext();
 }
 function updateStars(){
@@ -409,18 +372,15 @@ function renderIndex(){
   const locked=i>unlocked;
   const item=document.createElement("div");
   item.className="tile "+(locked?"locked":"");
-  item.innerHTML=`<button ${locked?"disabled":""} onclick="go(${i})">
-   <div class="symbol">${symbols[i]}</div>
-   <h3>${titles[i]}</h3>
-   <p>${locked?"Abhi locked hai":completed[i]?"Dobara dekho":"Tap karke kholo"}</p>
-  </button>`;
+  item.innerHTML=`<button type="button" ${locked?"disabled":""} onclick="go(${i})"><div class="symbol">${symbols[i]}</div><h3>${titles[i]}</h3><p>${locked?"Abhi locked hai":completed[i]?"Dobara dekho":"Tap karke kholo"}</p></button>`;
   grid.appendChild(item);
  }
 }
 function toggleNote(id){
  const el=document.getElementById(id);
- el.style.display=el.style.display==="block"?"none":"block";
+ if(el)el.style.display=el.style.display==="block"?"none":"block";
 }
+
 const letterTexts=[
 "Yok, teri random baatein kabhi-kabhi mere din ka favourite part ban jaati hain. Bas aise hi apni bakwaas jaari rakhna.",
 "Tere saath hasi-mazaak karna alag hi comfort deta hai. Kabhi serious, kabhi bilkul pagal — dono versions mast hain.",
@@ -436,17 +396,16 @@ const letterTexts=[
 function buildLetters(){
  const order=[...Array(10).keys()].sort(()=>Math.random()-.5);
  const box=document.getElementById("envelopes");
+ box.innerHTML="";
  order.forEach(num=>{
   const wrap=document.createElement("div");
-  wrap.innerHTML=`<button class="env" id="env${num}" onclick="openLetter(${num},this)">
-  <div class="seal">✉</div><strong>Letter ${num+1}</strong><p class="small">Tap to open</p>
-  </button><div class="letterText" id="letter${num}">${letterTexts[num]}</div>`;
+  wrap.innerHTML=`<button type="button" class="env" id="env${num}" onclick="openLetter(${num},this)"><div class="seal">✉</div><strong>Letter ${num+1}</strong><p class="small">Tap to open</p></button><div class="letterText" id="letter${num}">${letterTexts[num]}</div>`;
   box.appendChild(wrap);
  });
 }
 function openLetter(n,btn){
  const letter=document.getElementById("letter"+n);
- if(letter.style.display==="block")return;
+ if(!letter||letter.style.display==="block")return;
  letter.style.display="block";
  btn.classList.add("opened");
  btn.innerHTML='<div class="seal">♡</div><strong>Opened</strong>';
@@ -458,8 +417,7 @@ function revealBouquet(){
  document.getElementById("bouquetNote").style.display="block";
  document.getElementById("bouquetBtn").disabled=true;
  document.getElementById("bouquetBtn").textContent="Note revealed";
- giftsDone.bouquet=true;
- checkGifts();
+ giftsDone.bouquet=true;checkGifts();
 }
 function openMusicBox(){
  document.getElementById("musicBoxNote").style.display="block";
@@ -467,8 +425,7 @@ function openMusicBox(){
  document.getElementById("musicBoxArt").style.animation="float 1s infinite";
  document.getElementById("musicBoxBtn").disabled=true;
  document.getElementById("musicBoxBtn").textContent="Music box opened";
- giftsDone.music=true;
- checkGifts();
+ giftsDone.music=true;checkGifts();
 }
 function drawJarNote(){
  if(jarIndex>=4)return;
@@ -478,8 +435,7 @@ function drawJarNote(){
  if(jarIndex===4){
   document.getElementById("jarButton").textContent="Saare notes nikal gaye";
   document.getElementById("jarButton").disabled=true;
-  giftsDone.jar=true;
-  checkGifts();
+  giftsDone.jar=true;checkGifts();
  }
 }
 function checkGifts(){
@@ -492,8 +448,10 @@ const scratchMessages=[
 "More memories, more laughter, more us.",
 "Aaj ka reminder: tu appreciated hai."
 ];
+const scratchCanvases=[];
 function makeScratchCards(){
  const grid=document.getElementById("scratchGrid");
+ grid.innerHTML="";
  scratchMessages.forEach((msg,i)=>{
   const card=document.createElement("div");
   card.className="scratchCard";
@@ -501,13 +459,13 @@ function makeScratchCards(){
   text.className="scratchMessage";
   text.textContent=msg;
   const canvas=document.createElement("canvas");
-  card.append(text,canvas);
-  grid.appendChild(card);
+  card.append(text,canvas);grid.appendChild(card);
   const ctx=canvas.getContext("2d",{willReadFrequently:true});
   const colours=["#e8dafa","#d6e8fa","#f8dbe7","#f8e8b9","#dcebd8"];
-  let drawing=false,done=false,checks=0;
-  function resizeCanvas(){
+  let drawing=false,done=false;
+  function resize(){
    const rect=card.getBoundingClientRect();
+   if(!rect.width||!rect.height)return;
    const dpr=window.devicePixelRatio||1;
    canvas.width=Math.round(rect.width*dpr);
    canvas.height=Math.round(rect.height*dpr);
@@ -521,24 +479,14 @@ function makeScratchCards(){
    ctx.fillText("Scratch here to reveal",rect.width/2,rect.height/2);
    ctx.globalCompositeOperation="destination-out";
   }
-  resizeCanvas();
-  function point(e){
-   const r=canvas.getBoundingClientRect();
-   return {x:e.clientX-r.left,y:e.clientY-r.top};
-  }
-  function checkScratch(){
-   if(done)return;
+  function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+  function check(){
+   if(done||!canvas.width||!canvas.height)return;
    const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
    let cleared=0;
-   for(let k=3;k<pixels.length;k+=4){
-    if(pixels[k]<80)cleared++;
-   }
-   const ratio=cleared/(pixels.length/4);
-   if(ratio>=0.38){
-    done=true;
-    drawing=false;
-    card.classList.add("done");
-    text.style.opacity="1";
+   for(let k=3;k<pixels.length;k+=4)if(pixels[k]<80)cleared++;
+   if(cleared/(pixels.length/4)>=.38){
+    done=true;drawing=false;card.classList.add("done");text.style.opacity="1";
     scratchRevealed++;
     document.getElementById("scratchCount").textContent=scratchRevealed+" / 5 surprises revealed";
     if(scratchRevealed===5)document.getElementById("scratchDone").disabled=false;
@@ -548,29 +496,22 @@ function makeScratchCards(){
    if(!drawing||done)return;
    e.preventDefault();
    const p=point(e);
-   ctx.beginPath();
-   ctx.arc(p.x,p.y,19,0,Math.PI*2);
-   ctx.fill();
-   checks++;
-   if(checks%8===0)checkScratch();
+   ctx.beginPath();ctx.arc(p.x,p.y,19,0,Math.PI*2);ctx.fill();
   }
   canvas.addEventListener("pointerdown",e=>{
    if(done)return;
    drawing=true;
-   canvas.setPointerCapture(e.pointerId);
+   try{canvas.setPointerCapture(e.pointerId)}catch(err){}
    scratch(e);
   });
   canvas.addEventListener("pointermove",scratch);
-  canvas.addEventListener("pointerup",()=>{
-   drawing=false;
-   checkScratch();
-  });
-  canvas.addEventListener("pointercancel",()=>{
-   drawing=false;
-   checkScratch();
-  });
+  canvas.addEventListener("pointerup",()=>{drawing=false;check()});
+  canvas.addEventListener("pointercancel",()=>{drawing=false;check()});
+  scratchCanvases.push(resize);
+  resize();
  });
 }
+function resizeScratchCanvases(){scratchCanvases.forEach(fn=>fn())}
 function restart(){
  if(confirm("Scrapbook ko fresh start karna hai?"))location.reload();
 }
@@ -580,6 +521,45 @@ function showFinalLetter(){
   document.getElementById("finalButton").style.display="none";
  }
 }
+
+/* MOBILE-SAFE BUTTON FIX:
+   This delegated handler catches buttons even when their HTML is created later.
+   It intercepts the inline handler and runs the matching function itself. */
+document.addEventListener("click",function(event){
+ const button=event.target.closest("button[onclick]");
+ if(!button)return;
+ const command=button.getAttribute("onclick");
+ if(!command)return;
+ event.preventDefault();
+ event.stopPropagation();
+ event.stopImmediatePropagation();
+ button.removeAttribute("onclick");
+
+ const match=command.trim().match(/^([a-zA-Z_$][\w$]*)\s*\((.*)\)\s*;?$/);
+ if(!match)return;
+ const functionName=match[1];
+ const rawArgs=match[2].trim();
+ const args=[];
+
+ if(rawArgs){
+  if(rawArgs==="this"){
+   args.push(button);
+  }else{
+   const parts=rawArgs.match(/'[^']*'|"[^"]*"|[^,]+/g)||[];
+   parts.forEach(part=>{
+    part=part.trim();
+    if(part==="this")args.push(button);
+    else if(/^(['"]).*\1$/.test(part))args.push(part.slice(1,-1));
+    else if(part==="true")args.push(true);
+    else if(part==="false")args.push(false);
+    else if(!Number.isNaN(Number(part)))args.push(Number(part));
+   });
+  }
+ }
+ const action=window[functionName];
+ if(typeof action==="function")action(...args);
+},true);
+
 buildLetters();
 makeScratchCards();
 updateStars();
@@ -588,6 +568,7 @@ updateNavigation();
 </script>
 </body>
 </html>
+
 
 
 
