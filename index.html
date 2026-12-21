@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff3f7">
+<title>Two Months of Us</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Gochi+Hand&family=Playfair+Display:wght@600;700&display=swap');
+:root{--pink:#f8cbd9;--lav:#ddd5ff;--blue:#cde8f7;--butter:#fff0b8;--sage:#d9eadb;--ink:#51445a;--paper:#fffaf5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff2f6,#f3f0ff 48%,#eff9ff);color:var(--ink);font-family:'DM Sans',sans-serif}
+button{font:inherit;cursor:pointer;border:0;color:inherit}.screen{max-width:720px;margin:auto;min-height:100vh;padding:22px 17px 55px}
+.hero,.paper,.section-card{background:rgba(255,250,245,.92);border:1px solid #fff;border-radius:26px;box-shadow:0 12px 35px #8b75951a}
+.hero{margin:8vh auto 0;padding:36px 22px;text-align:center;max-width:520px;position:relative;overflow:hidden}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#a47e9c}
+h1,h2,.hand{font-family:'Gochi Hand',cursive;font-weight:400}h1{font-size:clamp(42px,11vw,68px);line-height:1.03;margin:14px 0}
+h2{font-size:36px;margin:5px 0 12px}p{line-height:1.75}
+button.primary{background:#e9c6dc;padding:14px 22px;border-radius:999px;margin-top:14px;font-weight:700;box-shadow:0 5px 0 #d6aeca}
+button.soft{background:#eee8ff;padding:11px 16px;border-radius:999px;margin:5px}
+.fairy{font-size:38px;display:block;animation:float 2.5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px) rotate(5deg)}}
+.hidden{display:none!important}.paper{padding:23px;margin:14px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{background:#f8e4ec;border-radius:99px;padding:7px 11px;font-size:11px;letter-spacing:1px}
+.index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:18px}
+.tile{min-height:105px;border-radius:20px;padding:16px;text-align:left;font-weight:700;box-shadow:inset 0 0 0 1px #fff}
+.tile:nth-child(4n+1){background:var(--pink)}.tile:nth-child(4n+2){background:var(--lav)}.tile:nth-child(4n+3){background:var(--blue)}.tile:nth-child(4n){background:var(--butter)}
+.tile small{display:block;font-weight:400;margin-top:7px;opacity:.8}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.photo{background:white;padding:9px 9px 15px;border-radius:9px;box-shadow:0 5px 18px #59475b18;transform:rotate(-1deg)}
+.photo:nth-child(even){transform:rotate(1.5deg)}.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:5px;background:#f3eaf0}
+.photo figcaption{font:18px 'Gochi Hand';text-align:center;padding-top:8px}
+.placeholder{display:grid;place-items:center;text-align:center;color:#9b8498;font-size:12px;padding:12px}
+.letters{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.envelope{background:#f4dce8;border-radius:15px;padding:20px 10px;min-height:85px;font:20px 'Gochi Hand'}
+.note{background:#fff4d5;padding:17px;border-radius:16px;margin:12px 0;line-height:1.8}
+.shelf{background:linear-gradient(135deg,#e7dcff,#f9e2ed);padding:20px;border-radius:18px;margin:12px 0;text-align:center}
+.scratch{background:#d7eafa;border-radius:18px;padding:18px;margin:10px 0;text-align:center}
+.archive-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.archive-grid button{background:#e5e0f8;border-radius:15px;padding:18px}
+.stars{font-size:20px;letter-spacing:5px;color:#d5a34c}
+footer{text-align:center;font-size:12px;opacity:.7;padding:24px}
+@media(min-width:600px){.screen{padding-top:35px}.index{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<main class="screen">
+<section id="welcome" class="hero">
+<span class="fairy">🧚🏻‍♀️</span><div class="kicker">a tiny world made for you</div>
+<h1>Two Months<br>of Us</h1>
+<p>Somewhere between little conversations, silly moments and songs, a tiny world became ours.</p>
+<div class="note">A little invitation for Yok — open when you're ready.</div>
+<button class="primary" onclick="openInvite()">Open our invitation</button>
+</section>
+
+<section id="musicPermission" class="hero hidden">
+<span class="fairy">☁️</span><div class="kicker">one tiny question</div><h2>Shall we add a soundtrack?</h2>
+<p>Our little diary has a playlist waiting. You can start it whenever you like.</p>
+<button class="primary" onclick="startMusic()">Yes, play our songs</button>
+<button class="soft" onclick="enterDiary()">Maybe later</button>
+</section>
+
+<section id="diary" class="hidden">
+<div class="paper top"><div><div class="kicker">welcome to our little world</div><h2>Dear Yok,</h2></div><span class="fairy">🧚🏻‍♀️</span></div>
+<div class="paper"><p>This is not a perfect timeline or a grand story. It's a collection of little things that somehow became important — conversations, pictures, songs, jokes and words I wanted you to have.</p><div class="stars" id="starCount">☆ ☆ ☆ ☆ ☆ ☆</div><div class="kicker">collect the little stars as you explore</div></div>
+<div class="paper"><div class="top"><h2>Diary index</h2><span class="tag">tap a page</span></div>
+<div class="index">
+<button class="tile" onclick="show('beginning')">01 · Our Beginning<small>where it started</small></button>
+<button class="tile" onclick="show('moments')">02 · Little Moments<small>the conversations</small></button>
+<button class="tile" onclick="show('gallery')">03 · Our Gallery<small>little snapshots</small></button>
+<button class="tile" onclick="show('letters')">04 · Ten Little Letters<small>open one by one</small></button>
+<button class="tile" onclick="show('gifts')">05 · The Gift Shop<small>three mystery shelves</small></button>
+<button class="tile" onclick="show('scratch')">06 · Scratch Cards<small>five tiny surprises</small></button>
+<button class="tile" onclick="show('archive')">07 · Secret Archive<small>hidden notes</small></button>
+<button class="tile" onclick="show('soundtrack')">08 · Our Soundtrack<small>songs for you</small></button>
+<button class="tile" onclick="show('final')">09 · The Final Surprise<small>one last envelope</small></button>
+</div></div>
+<div id="content"></div>
+</section>
+<footer>made of memories, mischief and a little bit of magic</footer>
+</main>
+<script>
+const pages={
+beginning:{title:"Our Beginning",body:`<p>Every little world has a beginning. Ours began with a conversation — and then, somehow, there was always one more thing to say.</p><p>Maybe neither of us knew what this would become. But I'm glad that first conversation happened.</p><button class="soft" onclick="star()">Collect a star ☆</button>`},
+moments:{title:"Little Moments",body:`<p>Some conversations deserve their own little page. These are three moments I wanted to keep close.</p>${[2,3,4].map((n)=>`<figure class="photo"><img src="photos/rp${n}.jpg" onerror="this.outerHTML='<div class=placeholder>rp${n}.jpg<br>your screenshot goes here</div>'"><figcaption>A little moment worth keeping</figcaption></figure>`).join('')}<button class="soft" onclick="star()">Collect a star ☆</button>`},
+gallery:{title:"Our Little Gallery",body:`<p>Six tiny windows into memories. Tap a picture to see it bigger.</p><div class="photo-grid">${[1,2,3,4,5,6].map(n=>`<figure class="photo"><img src="photos/yoking${n}.jpg" onclick="window.open(this.src,'_blank')" onerror="this.outerHTML='<div class=placeholder>yoking${n}.jpg<br>your photo goes here</div>'"><figcaption>Little memory no. ${n}</figcaption></figure>`).join('')}</div><button class="soft" onclick="star()">Collect a star ☆</button>`},
+letters:{title:"Ten Little Letters",body:`<p>Ten envelopes. Ten little things I wanted to tell you. Open them in any order.</p><div class="letters">${["A little thank you","For your silly side","A tiny appreciation","On ordinary days","A little reminder","For the laughs","Something honest","A pocket-sized hug","For the memories","Just because"].map((x,i)=>`<button class="envelope" onclick="letter(${i})">✉<br><small>${x}</small></button>`).join('')}</div><div id="letterText" class="note hidden"></div>`},
+gifts:{title:"The Magical Gift Shop",body:`<p>Three shelves, three mystery gifts. Pick whichever catches your eye.</p>${["The Cloud Shelf","The Starlight Shelf","The Mischief Shelf"].map((x,i)=>`<div class="shelf"><h2>${x}</h2><button class="soft" onclick="gift(${i})">Unwrap this gift</button><div id="gift${i}" class="hidden note"></div></div>`).join('')}`},
+scratch:{title:"Five Scratch Cards",body:`<p>Tap each card to reveal its surprise.</p>${["You make ordinary chats memorable.","Never stop being your wonderfully chaotic self.","A little appreciation, just for you.","May your days have extra reasons to smile.","Two months down; so many memories to make."].map((x,i)=>`<button class="scratch" onclick="this.innerHTML='${x}';this.disabled=true;star()">Scratch card ${i+1} · reveal</button>`).join('')}`},
+archive:{title:"The Secret Archive",body:`<p>Some notes hide in plain sight. Open the little keepsakes.</p><div class="archive-grid">${["A tiny secret","A small reminder","A hidden compliment","A final clue"].map((x,i)=>`<button onclick="archive(${i})">✦<br>${x}</button>`).join('')}</div><div id="archiveText" class="note hidden"></div>`},
+soundtrack:{title:"Our Soundtrack",body:`<p><b>you, in every little song ♡</b><br>Har gaane mein thoda sa pyaar, thodi si shararat aur kahin na kahin tu.... ♡</p><iframe style="border-radius:14px" src="https://open.spotify.com/embed/playlist/5JeAW9fCB85wrgmAQRwO80?utm_source=generator" width="100%" height="380" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`},
+final:{title:"The Final Surprise",body:`<div class="note"><span class="fairy">🧚🏻‍♀️</span><h2>One last little letter</h2><p>Yok, two months may sound like a small amount of time, but it has held so many conversations, tiny memories and moments that made me happy. Thank you for being part of this little corner of my days. I hope this page reminds you that you are appreciated, that your presence matters, and that I'm genuinely glad our paths crossed.</p><p>Here's to more silly conversations, unexpected laughs, shared songs and memories we haven't made yet.</p><p class="hand">Happy two months, Yok. ♡</p></div><button class="primary" onclick="location.reload()">Replay from the beginning</button>`}
+};
+let stars=0;
+function openInvite(){document.getElementById('welcome').classList.add('hidden');document.getElementById('musicPermission').classList.remove('hidden')}
+function startMusic(){enterDiary()}
+function enterDiary(){document.getElementById('musicPermission').classList.add('hidden');document.getElementById('diary').classList.remove('hidden')}
+function show(id){const p=pages[id];document.getElementById('content').innerHTML=`<div class="paper"><div class="top"><span class="tag">a page from our diary</span><button class="soft" onclick="document.getElementById('content').innerHTML=''">Close ×</button></div><h2>${p.title}</h2>${p.body}</div>`;document.getElementById('content').scrollIntoView({behavior:'smooth',block:'start'})}
+function star(){stars=Math.min(6,stars+1);document.getElementById('starCount').textContent='★ '.repeat(stars)+'☆ '.repeat(6-stars);if(stars===6)alert('All six little stars collected. The final surprise is ready in the diary index!')}
+const letters=[
+"Thank you for letting me become a small part of your days. I appreciate the time, the conversations and all the little things in between.",
+"Your silly side deserves its own appreciation award. Please never underestimate how much joy a little chaos can bring.",
+"Some people make conversations feel easy. I'm glad I found that kind of comfort in ours.",
+"Even an ordinary day can have a favourite moment. Sometimes it's just a message or a random thing that makes me think of you.",
+"Just a reminder: you are appreciated more than this tiny website can fit into words.",
+"Thank you for the laughs, the random topics and the moments that made me forget to check the time.",
+"I may not say every nice thing out loud, but I notice the little things. And I value them.",
+"Consider this a pocket-sized reminder that someone is cheering you on, always.",
+"These two months now have their own little collection of memories. I'm happy we made them.",
+"No big reason for this one. I just wanted you to have another letter."
+];
+function letter(i){let e=document.getElementById('letterText');e.classList.remove('hidden');e.textContent=letters[i];star()}
+function gift(i){let a=["A tiny digital bouquet: a reminder that good things deserve to be celebrated.","A pocket playlist note: keep a song ready for every kind of day.","A mini memory jar: fill it with all the little moments still waiting to happen."];let e=document.getElementById('gift'+i);e.classList.remove('hidden');e.textContent=a[i];star()}
+function archive(i){let a=["Secret: the smallest moments often become the favourite ones.","Reminder: you do not have to be extraordinary to be appreciated.","Hidden compliment: your presence makes this little world brighter.","Clue: the best part of this archive is that it is only the beginning."];let e=document.getElementById('archiveText');e.classList.remove('hidden');e.textContent=a[i];star()}
+</script>
+</body></html>
