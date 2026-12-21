@@ -3,98 +3,90 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two Months of Us</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
- --pink:#f5c9d9;--pink2:#ffe8ef;--lav:#ded4fa;--blue:#d4eaff;
- --yellow:#fff0b9;--sage:#dcebd8;--ink:#55465d;--paper:#fffaf3;
- --purple:#9274b7;
-}
+:root{--pink:#f5c9d9;--lav:#ded4fa;--blue:#d4eaff;--yellow:#fff0b9;--sage:#dcebd8;--ink:#55465d;--paper:#fffaf3}
 *{box-sizing:border-box}
 body{margin:0;background:#f8eaf0;color:var(--ink);font-family:'DM Sans',sans-serif}
 button{font:inherit;cursor:pointer;border:0}
-#musicBar{position:sticky;top:0;z-index:100;background:#fffaf3ed;backdrop-filter:blur(12px);padding:10px 14px;border-bottom:1px solid #ead9e4;box-shadow:0 3px 14px #76516b13}
+#musicBar{position:sticky;top:0;z-index:100;background:#fffaf3ee;backdrop-filter:blur(12px);padding:10px 14px;border-bottom:1px solid #ead9e4}
 .musicTop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
-.musicTop strong{font-family:'Kalam';font-size:18px}
-.musicTop span{font-size:11px;color:#9a8299}
-#musicBar iframe{display:block;width:100%;height:80px;border:0;border-radius:12px}
+.musicTop strong{font:20px Kalam}
+.musicTop span{font-size:10px;color:#987f95}
+#musicBar iframe{width:100%;height:80px;border:0;border-radius:12px;display:block}
 main{max-width:680px;margin:auto;padding:18px 14px 70px}
-.page{display:none;min-height:75vh;animation:pageIn .65s ease}
-.page.active{display:block}
-@keyframes pageIn{from{opacity:0;transform:translateY(18px) rotateX(2deg)}to{opacity:1;transform:none}}
-.paper{background:var(--paper);border:1px solid #eadce1;border-radius:22px;padding:24px 19px;box-shadow:0 10px 30px #80607915;position:relative;overflow:hidden}
+.page{display:none;min-height:75vh}
+.page.active{display:block;animation:pageIn .5s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.paper{background:var(--paper);border:1px solid #eadce1;border-radius:22px;padding:25px 19px;box-shadow:0 10px 30px #80607915;position:relative;overflow:hidden}
 .paper:before{content:"";position:absolute;inset:9px;border:1px dashed #e8cbd8;border-radius:16px;pointer-events:none}
 h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
-h1{font-size:clamp(34px,9vw,54px);line-height:1.08;margin:12px 0}
+h1{font-size:clamp(35px,9vw,54px);line-height:1.08;margin:12px 0}
 h2{font-size:29px;margin:8px 0 12px}
-h3{font-size:21px}
+h3{font-size:20px}
 p{line-height:1.75;font-size:14px}
 .hand{font-family:'Kalam',cursive}
 .center{text-align:center}
 .kicker{letter-spacing:2px;text-transform:uppercase;font-size:10px;color:#a17e9c;font-weight:700}
-.btn{background:#987bb7;color:white;border-radius:30px;padding:12px 21px;font-weight:700;box-shadow:0 5px 12px #8e72ad30;transition:.2s}
+.btn{background:#987bb7;color:white;border-radius:30px;padding:12px 20px;font-weight:700;box-shadow:0 5px 12px #8e72ad30;margin:4px;transition:.2s}
 .btn:active{transform:scale(.96)}
 .btn.light{background:#f6d9e5;color:#775a75}
 .btn.blue{background:#8ca9c9}
-.btn.yellow{background:#d5ad58}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .sticker{display:inline-block;padding:7px 12px;border-radius:30px;background:var(--yellow);font-family:'Kalam';transform:rotate(-3deg);font-size:13px}
 .tape{height:18px;width:76px;background:#f3d3dfaa;position:absolute;top:5px;left:calc(50% - 38px);transform:rotate(-5deg)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tile{background:white;border:1px solid #eee0e8;border-radius:17px;padding:14px;text-align:center;box-shadow:0 5px 15px #75506b0d}
-.tile button{background:none;color:inherit;width:100%}
-.tile.locked{filter:grayscale(.5);opacity:.45}
-.tile .symbol{font-size:29px;margin:6px}
-.tile h3{font-size:17px;margin:5px}
+.tile button{background:none;color:inherit;width:100%;height:100%}
+.tile.locked{opacity:.4;filter:grayscale(.6)}
+.tile .symbol{font-size:28px;margin:6px}
+.tile h3{font-size:16px;margin:5px}
 .tile p{font-size:11px;margin:3px}
 .fairy{width:110px;height:130px;margin:5px auto 12px;animation:float 3s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
 .fairy svg{width:100%;height:100%;filter:drop-shadow(0 8px 7px #aa83ad55)}
-.spark{position:absolute;animation:twinkle 2s infinite alternate}
-@keyframes twinkle{from{opacity:.3;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
 .photo{width:100%;display:block;border-radius:13px;object-fit:cover;background:#f5e9ef;min-height:100px}
 .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .gallery figure{margin:0;background:white;padding:8px 8px 13px;box-shadow:0 5px 15px #76516b18;transform:rotate(var(--r));border-radius:5px}
-.gallery figcaption{font:14px 'Kalam';text-align:center;padding-top:8px}
+.gallery figcaption{font:14px Kalam;text-align:center;padding-top:8px}
 .chatPhoto{width:100%;border-radius:12px;display:block;background:#f4e7ef;min-height:100px;object-fit:contain}
 .memory{background:#fff;border-radius:17px;padding:12px;margin:12px 0;box-shadow:0 4px 13px #76516b12}
 .envelopes{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.env{background:#f6dce8;padding:18px 8px;border-radius:14px;text-align:center;color:#795d7b;border:1px solid #edc5d7}
+.env{background:#f6dce8;padding:18px 8px;border-radius:14px;text-align:center;color:#795d7b;border:1px solid #edc5d7;width:100%}
 .env.opened{background:#fff1c9}
 .env .seal{font-size:25px}
-.letterText{display:none;background:#fff9e9;padding:16px;border-radius:12px;margin-top:9px;font:15px/1.8 'Kalam';white-space:pre-line}
+.letterText{display:none;background:#fff9e9;padding:16px;border-radius:12px;margin-top:9px;font:15px/1.8 Kalam;white-space:pre-line}
 .gift{border-radius:20px;padding:16px;margin:15px 0;background:#e5dcfa;text-align:center}
-.gift:nth-child(2){background:#dceafa}
-.gift:nth-child(3){background:#f9e6ed}
+.gift.bluegift{background:#dceafa}
+.gift.pinkgift{background:#f9e6ed}
 .gift img{width:100%;max-height:260px;object-fit:contain;border-radius:14px;background:#fff9f8}
-.gift button{margin-top:10px}
 .jarNotes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
 .jarNote{background:#fff;padding:8px;border-radius:12px;display:none}
 .jarNote img{width:100%;height:150px;object-fit:contain;background:#fff8ed;border-radius:8px}
-.jarNote p{font-family:'Kalam';margin:5px}
-.scratchGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.scratchCard{height:160px;position:relative;background:#fff7e9;border-radius:14px;overflow:hidden;border:1px solid #e8d5c8;touch-action:none}
-.scratchMessage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:13px;font:17px 'Kalam';opacity:0;transition:opacity .5s}
-.scratchCard canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
-.scratchCard.done canvas{opacity:0;pointer-events:none}
-.noteBox{background:#fff;padding:14px;border-radius:15px;margin:10px 0;font-family:'Kalam';line-height:1.7}
+.jarNote p{font-family:Kalam;margin:5px}
+.noteBox{background:#fff;padding:14px;border-radius:15px;margin:10px 0;font-family:Kalam;line-height:1.7}
 .archiveObjects{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .archiveObjects button{background:#e5dcfa;border-radius:14px;padding:16px 5px;color:#665477;font-size:12px}
-.hiddenNote{display:none;margin-top:10px;background:#fff4d7;border-radius:12px;padding:13px;font-family:'Kalam'}
+.hiddenNote{display:none;margin-top:10px;background:#fff4d7;border-radius:12px;padding:13px;font-family:Kalam}
+.scratchGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.scratchCard{height:160px;position:relative;background:#fff7e9;border-radius:14px;overflow:hidden;border:1px solid #e8d5c8;touch-action:none}
+.scratchMessage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:13px;font:17px Kalam;opacity:0;transition:opacity .5s}
+.scratchCard canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.scratchCard.done canvas{opacity:0;pointer-events:none}
 .progress{height:8px;background:#eee2ec;border-radius:20px;overflow:hidden;margin:12px 0}
 .progress div{height:100%;width:0;background:linear-gradient(90deg,#dba9cb,#9c8bc7);transition:width .4s}
 .starRow{display:flex;justify-content:center;gap:8px;margin:12px}
 .star{font-size:21px;color:#d8c8d8}
 .star.on{color:#e3b64c;text-shadow:0 0 9px #ffe49a}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
 .small{font-size:11px;color:#987f95}
-.finalLetter{background:#fff9e9;padding:24px;border-radius:5px;box-shadow:0 8px 25px #72556a20;font:16px/2 'Kalam';white-space:pre-line;transform-origin:top;animation:unfold 1.4s ease}
+.finalLetter{background:#fff9e9;padding:24px;border-radius:5px;box-shadow:0 8px 25px #72556a20;font:16px/2 Kalam;white-space:pre-line;transform-origin:top;animation:unfold 1.4s ease}
 @keyframes unfold{from{transform:perspective(600px) rotateX(-80deg);opacity:0}to{transform:none;opacity:1}}
 .sky{background:linear-gradient(#25254d,#635a87,#b18bad);color:white;border-radius:20px;padding:30px 15px;overflow:hidden;position:relative}
 .sky:after{content:"";position:absolute;inset:0;background-image:radial-gradient(white 1px,transparent 1px);background-size:35px 35px;animation:stars 12s linear infinite}
 @keyframes stars{to{background-position:70px 70px}}
+.bottomNav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:20px;flex-wrap:wrap}
 @media(min-width:600px){main{padding-top:25px}.paper{padding:32px}.grid{gap:16px}}
 </style>
 </head>
@@ -102,18 +94,16 @@ p{line-height:1.75;font-size:14px}
 
 <div id="musicBar">
  <div class="musicTop">
-  <strong>Our little soundtrack</strong>
+  <strong>you, in every little song ♡</strong>
   <span>Playlist ko play karna mat bhoolna</span>
  </div>
- <iframe src="https://open.spotify.com/embed/playlist/5JeAW9fCB85wrgmAQRwO80?utm_source=generator"
-  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-  loading="eager"></iframe>
- <div class="small center">Tu play dabayegi toh gaane saath-saath chalenge. Spotify autoplay browser par depend karta hai.</div>
+ <iframe src="https://open.spotify.com/embed/playlist/5JeAW9fCB85wrgmAQRwO80?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager"></iframe>
+ <div class="small center">Play dabao aur scrapbook explore karo. Autoplay browser restrictions par depend karta hai.</div>
 </div>
 
 <main>
 
-<!-- 1 INVITATION -->
+<!-- 1. INVITATION -->
 <section class="page active" id="p0">
  <div class="paper center">
   <div class="tape"></div>
@@ -126,7 +116,6 @@ p{line-height:1.75;font-size:14px}
     <circle cx="51" cy="51" r="2.5" fill="#55465d"/><circle cx="69" cy="51" r="2.5" fill="#55465d"/>
     <path d="M56 61 Q60 65 64 61" fill="none" stroke="#bd7f91" stroke-width="2"/>
     <path d="M49 76 Q60 69 71 76 L78 104 L43 104Z" fill="#f4bfd5"/>
-    <path d="M60 75 L60 104" stroke="#fff" stroke-width="2"/>
     <circle cx="87" cy="28" r="5" fill="#f8d77c"/>
    </svg>
   </div>
@@ -139,44 +128,44 @@ p{line-height:1.75;font-size:14px}
  </div>
 </section>
 
-<!-- 2 INDEX -->
+<!-- 2. DIARY INDEX -->
 <section class="page" id="p1">
  <div class="paper">
   <div class="center"><span class="kicker">A little scrapbook</span><h2>Apni chhoti si duniya</h2><p class="hand">Har page ke peeche ek yaad chhupi hai....</p></div>
   <div class="starRow" id="stars"></div>
   <div class="progress"><div id="progressBar"></div></div>
   <div class="grid" id="indexGrid"></div>
-  <div class="center" style="margin-top:18px"><span class="small" id="progressText">Abhi toh shuruaat hai....</span></div>
+  <div class="center"><span class="small" id="progressText">Abhi toh shuruaat hai....</span></div>
  </div>
 </section>
 
-<!-- 3 BEGINNING -->
+<!-- 3. OUR BEGINNING -->
 <section class="page" id="p2">
  <div class="paper">
   <span class="kicker">Chapter one</span><h2>Our Beginning</h2>
   <p class="hand">Ek conversation se shuru hui thi ye kahaani....</p>
   <div class="memory">
-   <img class="chatPhoto" src="rp1.jpg" alt="First conversation" onerror="this.alt='rp1.jpg yahan add karna'">
+   <img class="chatPhoto" src="rp1.jpg" alt="First conversation">
    <p class="hand center">Yahin se apni random si kahaani ne entry li thi.</p>
   </div>
   <p>Us waqt shayad idea bhi nahi tha ki ek normal si conversation dheere-dheere itni familiar ho jayegi. Phir baatein badhti gayi, jokes aate gaye, aur apni alag hi vibe ban gayi.</p>
-  <div class="center"><button class="btn light" onclick="earn(0);go(3)">Ye yaad sambhaal li</button></div>
+  <div class="center"><button class="btn light" onclick="completePage(0)">Ye yaad sambhaal li</button></div>
  </div>
 </section>
 
-<!-- 4 LITTLE MOMENTS -->
+<!-- 4. LITTLE MOMENTS -->
 <section class="page" id="p3">
  <div class="paper">
   <span class="kicker">Chapter two</span><h2>Little Moments</h2>
   <p class="hand">Kuch conversations bas screenshot nahi hoti.... yaad ban jaati hain.</p>
-  <div class="memory"><img class="chatPhoto" src="rp2.jpg" alt="Sweet memory one" onerror="this.alt='rp2.jpg yahan add karna'"><p class="hand center">Is wali conversation ki apni hi sweetness hai.</p></div>
-  <div class="memory"><img class="chatPhoto" src="rp3.jpg" alt="Sweet memory two" onerror="this.alt='rp3.jpg yahan add karna'"><p class="hand center">Random baatein, par dil ke paas wali.</p></div>
-  <div class="memory"><img class="chatPhoto" src="rp4.jpg" alt="Sweet memory three" onerror="this.alt='rp4.jpg yahan add karna'"><p class="hand center">Aur ye bhi apni favourite memories mein se ek.</p></div>
-  <div class="center"><button class="btn light" onclick="earn(1);go(4)">Inhe bhi save kar liya</button></div>
+  <div class="memory"><img class="chatPhoto" src="rp2.jpg" alt="Sweet memory one"><p class="hand center">Is wali conversation ki apni hi sweetness hai.</p></div>
+  <div class="memory"><img class="chatPhoto" src="rp3.jpg" alt="Sweet memory two"><p class="hand center">Random baatein, par dil ke paas wali.</p></div>
+  <div class="memory"><img class="chatPhoto" src="rp4.jpg" alt="Sweet memory three"><p class="hand center">Aur ye bhi apni favourite memories mein se ek.</p></div>
+  <div class="center"><button class="btn light" onclick="completePage(1)">Inhe bhi save kar liya</button></div>
  </div>
 </section>
 
-<!-- 5 GALLERY -->
+<!-- 5. GALLERY -->
 <section class="page" id="p4">
  <div class="paper">
   <span class="kicker">Chapter three</span><h2>Our Little Gallery</h2>
@@ -189,21 +178,21 @@ p{line-height:1.75;font-size:14px}
    <figure style="--r:2deg"><img class="photo" src="yoking5.jpg" alt="Memory 5"><figcaption>Bas apni wali vibe.</figcaption></figure>
    <figure style="--r:-1deg"><img class="photo" src="yoking6.jpg" alt="Memory 6"><figcaption>More memories, more us.</figcaption></figure>
   </div>
-  <div class="center" style="margin-top:18px"><button class="btn light" onclick="earn(2);go(5)">Gallery complete</button></div>
+  <div class="center"><button class="btn light" onclick="completePage(2)">Gallery complete</button></div>
  </div>
 </section>
 
-<!-- 6 LETTERS -->
+<!-- 6. TEN LETTERS -->
 <section class="page" id="p5">
  <div class="paper">
   <span class="kicker">Chapter four</span><h2>Ten Little Letters</h2>
   <p class="hand">Koi order nahi. Jo envelope kholna hai, khol lo.</p>
   <div class="envelopes" id="envelopes"></div>
-  <div class="center"><p class="small" id="letterCount">0 / 10 letters opened</p><button class="btn light" id="letterDone" disabled onclick="earn(3);go(6)">Saare letters padh liye</button></div>
+  <div class="center"><p class="small" id="letterCount">0 / 10 letters opened</p><button class="btn light" id="letterDone" disabled onclick="completePage(3)">Saare letters padh liye</button></div>
  </div>
 </section>
 
-<!-- 7 GIFT SHOP -->
+<!-- 7. GIFT SHOP -->
 <section class="page" id="p6">
  <div class="paper">
   <span class="kicker">Chapter five</span><h2>The Magical Gift Shop</h2>
@@ -213,43 +202,43 @@ p{line-height:1.75;font-size:14px}
    <span class="sticker">Cloud Shelf</span>
    <h3>Digital Bouquet</h3>
    <p>Ye bouquet tere liye. Isse kholne ke liye neeche tap kar.</p>
-   <img src="bouquet.jpg" alt="Your bouquet" onerror="this.alt='bouquet.jpg yahan add karna'">
-   <button class="btn" onclick="revealGift('bouquetNote',this,4)">Bouquet ka note kholo</button>
+   <img src="bouquet.jpg" alt="Your bouquet">
+   <button class="btn" id="bouquetBtn" onclick="revealBouquet()">Bouquet ka note kholo</button>
    <div class="hiddenNote" id="bouquetNote">
     <p class="hand">Ek bouquet jo kabhi murjhayega nahi.... bilkul waise hi jaise kuch memories time ke saath aur pyaari ho jaati hain. Ye chhota sa gift meri taraf se tere liye.</p>
    </div>
   </div>
 
-  <div class="gift">
+  <div class="gift bluegift">
    <span class="sticker">Starlight Shelf</span>
    <h3>Little Music Box</h3>
    <div id="musicBoxArt" style="font-size:54px;padding:18px">♫</div>
    <p>Ek chhota sa music box, jisme har note ke saath ek thought hai.</p>
-   <button class="btn blue" onclick="openMusicBox()">Music box kholo</button>
+   <button class="btn blue" id="musicBoxBtn" onclick="openMusicBox()">Music box kholo</button>
    <div class="hiddenNote" id="musicBoxNote">
     <p class="hand">Agar apni conversations ka soundtrack hota na, toh usmein random hasi, thodi si nok-jhok aur bohot saari teri yaadein hoti. Playlist upar hai — apna favourite gaana chala lena.</p>
    </div>
   </div>
 
-  <div class="gift">
+  <div class="gift pinkgift">
    <span class="sticker">Mischief Shelf</span>
    <h3>Memory Jar</h3>
    <p>Jar ke andar chaar chhoti yaadein chhupi hain. Ek-ek karke nikaalna.</p>
-   <img src="jar.jpg" alt="Memory jar" onerror="this.alt='jar.jpg yahan add karna'">
+   <img src="jar.jpg" alt="Memory jar">
    <button class="btn" id="jarButton" onclick="drawJarNote()">Jar se ek note nikalo</button>
    <p class="small" id="jarCount">4 notes abhi bhi jar mein hain.</p>
-   <div class="jarNotes" id="jarNotes">
-    <div class="jarNote" id="jn0"><img src="jarnote1.jpg" alt="Jar note 1" onerror="this.alt='jarnote1.jpg yahan add karna'"><p>Note 1 — Ek chhoti si yaad, sirf tere liye.</p></div>
-    <div class="jarNote" id="jn1"><img src="jarnote2.jpg" alt="Jar note 2" onerror="this.alt='jarnote2.jpg yahan add karna'"><p>Note 2 — Kuch moments bina reason favourite ban jaate hain.</p></div>
-    <div class="jarNote" id="jn2"><img src="jarnote3.jpg" alt="Jar note 3" onerror="this.alt='jarnote3.jpg yahan add karna'"><p>Note 3 — Teri random si baatein bhi yaad reh jaati hain.</p></div>
-    <div class="jarNote" id="jn3"><img src="jarnote4.jpg" alt="Jar note 4" onerror="this.alt='jarnote4.jpg yahan add karna'"><p>Note 4 — Ye memory bhi apne paas rakhna.</p></div>
+   <div class="jarNotes">
+    <div class="jarNote" id="jn0"><img src="jarnote1.jpg" alt="Jar note 1"><p>Note 1 — Ek chhoti si yaad, sirf tere liye.</p></div>
+    <div class="jarNote" id="jn1"><img src="jarnote2.jpg" alt="Jar note 2"><p>Note 2 — Kuch moments bina reason favourite ban jaate hain.</p></div>
+    <div class="jarNote" id="jn2"><img src="jarnote3.jpg" alt="Jar note 3"><p>Note 3 — Teri random si baatein bhi yaad reh jaati hain.</p></div>
+    <div class="jarNote" id="jn3"><img src="jarnote4.jpg" alt="Jar note 4"><p>Note 4 — Ye memory bhi apne paas rakhna.</p></div>
    </div>
   </div>
-  <div class="center"><button class="btn light" id="giftDone" disabled onclick="earn(4);go(7)">Saare gifts explore kar liye</button></div>
+  <div class="center"><button class="btn light" id="giftDone" disabled onclick="completePage(4)">Saare gifts explore kar liye</button></div>
  </div>
 </section>
 
-<!-- 8 SOUNDTRACK -->
+<!-- 8. SOUNDTRACK -->
 <section class="page" id="p7">
  <div class="paper">
   <span class="kicker">Chapter six</span><h2>Our Soundtrack</h2>
@@ -274,11 +263,11 @@ p{line-height:1.75;font-size:14px}
    12. Until I Found You — Stephen Sanchez</p>
   </div>
   <p class="hand center">Playlist upar pinned hai. Gaana chala ke is page ko padhna.</p>
-  <div class="center"><button class="btn light" onclick="earn(5);go(8)">Ye soundtrack bhi save kar liya</button></div>
+  <div class="center"><button class="btn light" onclick="completePage(5)">Ye soundtrack bhi save kar liya</button></div>
  </div>
 </section>
 
-<!-- 9 SECRET ARCHIVE + SCRATCH -->
+<!-- 9. SECRET ARCHIVE + SCRATCH CARDS -->
 <section class="page" id="p8">
  <div class="paper">
   <span class="kicker">Chapter seven</span><h2>The Secret Archive</h2>
@@ -291,17 +280,16 @@ p{line-height:1.75;font-size:14px}
   <div class="hiddenNote" id="secret1">Kabhi-kabhi ek insaan ki presence hi din ko thoda better bana deti hai. Tu un logon mein se hai.</div>
   <div class="hiddenNote" id="secret2">Mujhe apni random conversations aur woh chhoti-chhoti nok-jhok yaad rahegi.</div>
   <div class="hiddenNote" id="secret3">Fairy ka kehna hai: Madam Yok, aap officially is scrapbook ki VIP guest hain.</div>
-
   <hr style="border:0;border-top:1px dashed #e5cad8;margin:22px 0">
   <h2 class="center">Scratch & Reveal</h2>
   <p class="hand center">Ungli se scratch karna. Har card ke neeche ek secret message hai.</p>
   <div class="scratchGrid" id="scratchGrid"></div>
   <p class="small center" id="scratchCount">0 / 5 surprises revealed</p>
-  <div class="center"><button class="btn light" id="scratchDone" disabled onclick="earn(6);unlockFinal()">Saare surprises mil gaye</button></div>
+  <div class="center"><button class="btn light" id="scratchDone" disabled onclick="completePage(6)">Saare surprises mil gaye</button></div>
  </div>
 </section>
 
-<!-- 10 FINAL -->
+<!-- 10. FINAL SURPRISE -->
 <section class="page" id="p9">
  <div class="paper center">
   <span class="kicker">The last chapter</span>
@@ -316,15 +304,12 @@ p{line-height:1.75;font-size:14px}
    </svg>
   </div>
   <h2>One last little surprise</h2>
-  <p class="hand">Saare stars collect ho gaye? Toh ab final envelope tumhara intezaar kar raha hai.</p>
+  <p class="hand">Saare stars collect ho gaye? Toh final envelope tumhara intezaar kar raha hai.</p>
   <div class="starRow" id="finalStars"></div>
   <button class="btn" id="finalButton" onclick="showFinalLetter()" disabled>Final envelope kholo</button>
   <div id="finalLetterArea" style="display:none;margin-top:20px">
-   <div class="sky">
-    <p class="hand" style="position:relative;z-index:2">For Yok, with lots of little memories</p>
-   </div>
-   <div class="finalLetter">
-Yok....
+   <div class="sky"><p class="hand" style="position:relative;z-index:2">For Yok, with lots of little memories</p></div>
+   <div class="finalLetter">Yok....
 
 Happy two months to us....
 
@@ -332,7 +317,7 @@ Pata hai, do mahine sunne mein shayad bohot zyada nahi lagte, lekin in do mahino
 
 Dheere-dheere tu meri daily routine ka ek familiar part ban gayi. Tujhse baat karna, kuch bhi random share karna aur phir ek dusre ko tang karna — ye sab apne aap mein special ho gaya.
 
-Main chahti thi ki is baar sirf ek normal message na bheju. Isliye ye chhoti si duniya banayi, jisme apni memories, songs, letters aur kuch surprises chhupa diye. Har cheez perfect ho zaroori nahi, bas ismein effort aur tere liye rakhi hui saari pyaari si feelings hain.
+Main chahti thi ki is baar sirf ek normal sa message na bheju. Isliye ye chhoti si duniya banayi, jisme apni memories, songs, letters aur kuch surprises chhupa diye. Har cheez perfect ho zaroori nahi, bas ismein effort aur tere liye rakhi hui saari pyaari si feelings hain.
 
 Thank you meri bakwaas sunne ke liye, meri random energy tolerate karne ke liye aur apni taraf se bhi itni saari memories dene ke liye.
 
@@ -343,22 +328,28 @@ Happy two months, Yok.
 Tu special hai, aur ye scrapbook uska ek chhota sa reminder hai.
 
 With lots of love,
-Your favourite troublemaker.
-   </div>
+Your favourite troublemaker.</div>
    <p class="hand">The end? Nahi.... bas abhi ke liye itna hi.</p>
    <button class="btn light" onclick="restart()">Scrapbook phir se dekho</button>
   </div>
  </div>
 </section>
 
+<div class="bottomNav" id="bottomNav" style="display:none">
+ <button class="btn light" onclick="go(1)">Diary Index</button>
+ <span class="small" id="pageCounter"></span>
+ <button class="btn light" id="nextButton" onclick="goNext()">Next page</button>
+</div>
+
 </main>
 
 <script>
 const titles=[
- "The Invitation","Diary Index","Our Beginning","Little Moments",
- "Our Little Gallery","Ten Little Letters","Magical Gift Shop",
- "Our Soundtrack","Secret Archive","Final Surprise"
+"The Invitation","Diary Index","Our Beginning","Little Moments",
+"Our Little Gallery","Ten Little Letters","The Magical Gift Shop",
+"Our Soundtrack","The Secret Archive","The Final Surprise"
 ];
+const symbols=["✉","✦","♡","❀","▧","✉","◇","♫","☾","★"];
 let current=0;
 let unlocked=2;
 let stars=Array(7).fill(false);
@@ -366,202 +357,237 @@ let lettersOpened=0;
 let jarIndex=0;
 let giftsDone={bouquet:false,music:false,jar:false};
 let scratchRevealed=0;
+let completed=Array(10).fill(false);
 
 function go(n){
- if(n>unlocked && n!==1){return}
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById('p'+n).classList.add('active');
- current=n;
- window.scrollTo({top:0,behavior:'smooth'});
- if(n===1)renderIndex();
- updateStars();
+ if(n===0||n===1||n<=unlocked){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("p"+n).classList.add("active");
+  current=n;
+  window.scrollTo({top:0,behavior:"smooth"});
+  updateNavigation();
+  if(n===1)renderIndex();
+ }
 }
-function earn(i){
- stars[i]=true;
- updateStars();
+function updateNavigation(){
+ const nav=document.getElementById("bottomNav");
+ nav.style.display=(current>=2&&current<=8)?"flex":"none";
+ document.getElementById("pageCounter").textContent=titles[current];
+ document.getElementById("nextButton").textContent=current===8?"Final surprise":"Next page";
+ document.getElementById("nextButton").disabled=current===8&&!completed[8];
+}
+function goNext(){
+ if(current===8){if(completed[8])go(9);return}
+ if(current>=2&&current<=7){
+  if(!completed[current])return;
+  go(current+1);
+ }
+}
+function completePage(starIndex){
+ if(!completed[current]){
+  completed[current]=true;
+  stars[starIndex]=true;
+  unlocked=Math.max(unlocked,current+1);
+  updateStars();
+  renderIndex();
+ }
+ goNext();
 }
 function updateStars(){
  const count=stars.filter(Boolean).length;
- const html=stars.map(v=>`<span class="star ${v?'on':''}">★</span>`).join('');
- document.getElementById('stars').innerHTML=html;
- document.getElementById('finalStars').innerHTML=html;
- document.getElementById('progressBar').style.width=(count/7*100)+'%';
- document.getElementById('progressText').textContent=count+' / 7 stars collected';
- document.getElementById('finalButton').disabled=count<7;
+ const html=stars.map(v=>`<span class="star ${v?"on":""}">★</span>`).join("");
+ document.getElementById("stars").innerHTML=html;
+ document.getElementById("finalStars").innerHTML=html;
+ document.getElementById("progressBar").style.width=(count/7*100)+"%";
+ document.getElementById("progressText").textContent=count+" / 7 stars collected";
+ document.getElementById("finalButton").disabled=count<7;
 }
 function renderIndex(){
- const grid=document.getElementById('indexGrid');
- grid.innerHTML='';
+ const grid=document.getElementById("indexGrid");
+ grid.innerHTML="";
  for(let i=0;i<10;i++){
-  let locked=i>unlocked;
-  let item=document.createElement('div');
-  item.className='tile '+(locked?'locked':'');
-  item.innerHTML=`<button ${locked?'disabled':''} onclick="go(${i})">
-   <div class="symbol">${['✉','✦','♡','❀','▧','✉','◇','♫','☾','★'][i]}</div>
-   <h3>${titles[i]}</h3><p>${locked?'Abhi locked hai':'Tap karke kholo'}</p>
+  const locked=i>unlocked;
+  const item=document.createElement("div");
+  item.className="tile "+(locked?"locked":"");
+  item.innerHTML=`<button ${locked?"disabled":""} onclick="go(${i})">
+   <div class="symbol">${symbols[i]}</div>
+   <h3>${titles[i]}</h3>
+   <p>${locked?"Abhi locked hai":completed[i]?"Dobara dekho":"Tap karke kholo"}</p>
   </button>`;
   grid.appendChild(item);
  }
 }
-function nextUnlock(n){unlocked=Math.max(unlocked,n);renderIndex()}
 function toggleNote(id){
- let el=document.getElementById(id);
- el.style.display=el.style.display==='block'?'none':'block';
+ const el=document.getElementById(id);
+ el.style.display=el.style.display==="block"?"none":"block";
 }
 const letterTexts=[
- "Yok, teri random baatein kabhi-kabhi mere din ka favourite part ban jaati hain. Bas aise hi apni bakwaas jaari rakhna.",
- "Tere saath hasi-mazaak karna alag hi comfort deta hai. Kabhi serious, kabhi bilkul pagal — dono versions mast hain.",
- "Agar memories ka scrapbook hota, toh teri chhoti-chhoti baaton ke liye alag section hota.",
- "Thank you mujhe meri tarah rehne dene ke liye. Har conversation mein apni ek alag vibe hoti hai.",
- "Kabhi kabhi ek simple sa message bhi mood better kar deta hai. Tere messages bhi aise hi special hain.",
- "Apni nok-jhok bhi favourite hai. Thoda sa drama, thoda sa attitude aur phir normal bakwaas.",
- "I hope tere din mein hamesha reasons ho smile karne ke. Aur jab random baat karni ho, toh yaad rakhna main bhi hoon.",
- "Tu meri life ki ek pyaari si unexpected memory hai. Aur mujhe khushi hai ki apni baat-cheet shuru hui.",
- "Har memory grand nahi hoti. Kuch bas simple conversations hoti hain jo baad mein bohot yaad aati hain.",
- "Do mahine ke liye ek chhota sa thank you — for being part of all these little moments."
+"Yok, teri random baatein kabhi-kabhi mere din ka favourite part ban jaati hain. Bas aise hi apni bakwaas jaari rakhna.",
+"Tere saath hasi-mazaak karna alag hi comfort deta hai. Kabhi serious, kabhi bilkul pagal — dono versions mast hain.",
+"Agar memories ka scrapbook hota, toh teri chhoti-chhoti baaton ke liye alag section hota.",
+"Thank you mujhe meri tarah rehne dene ke liye. Har conversation mein apni ek alag vibe hoti hai.",
+"Kabhi-kabhi ek simple sa message bhi mood better kar deta hai. Tere messages bhi aise hi special hain.",
+"Apni nok-jhok bhi favourite hai. Thoda sa drama, thoda sa attitude aur phir normal bakwaas.",
+"I hope tere din mein hamesha reasons ho smile karne ke. Aur jab random baat karni ho, toh yaad rakhna main bhi hoon.",
+"Tu meri life ki ek pyaari si unexpected memory hai. Aur mujhe khushi hai ki apni baat-cheet shuru hui.",
+"Har memory grand nahi hoti. Kuch bas simple conversations hoti hain jo baad mein bohot yaad aati hain.",
+"Do mahine ke liye ek chhota sa thank you — for being part of all these little moments."
 ];
 function buildLetters(){
- let order=[...Array(10).keys()].sort(()=>Math.random()-.5);
- let box=document.getElementById('envelopes');
- order.forEach((num)=>{
-  let div=document.createElement('div');
-  div.innerHTML=`<button class="env" id="env${num}" onclick="openLetter(${num},this)">
-   <div class="seal">✉</div><strong>Letter ${num+1}</strong><p class="small">Tap to open</p>
+ const order=[...Array(10).keys()].sort(()=>Math.random()-.5);
+ const box=document.getElementById("envelopes");
+ order.forEach(num=>{
+  const wrap=document.createElement("div");
+  wrap.innerHTML=`<button class="env" id="env${num}" onclick="openLetter(${num},this)">
+  <div class="seal">✉</div><strong>Letter ${num+1}</strong><p class="small">Tap to open</p>
   </button><div class="letterText" id="letter${num}">${letterTexts[num]}</div>`;
-  box.appendChild(div);
+  box.appendChild(wrap);
  });
 }
 function openLetter(n,btn){
- let letter=document.getElementById('letter'+n);
- if(letter.style.display==='block')return;
- letter.style.display='block';
- btn.classList.add('opened');
+ const letter=document.getElementById("letter"+n);
+ if(letter.style.display==="block")return;
+ letter.style.display="block";
+ btn.classList.add("opened");
  btn.innerHTML='<div class="seal">♡</div><strong>Opened</strong>';
  lettersOpened++;
- document.getElementById('letterCount').textContent=lettersOpened+' / 10 letters opened';
- if(lettersOpened===10)document.getElementById('letterDone').disabled=false;
+ document.getElementById("letterCount").textContent=lettersOpened+" / 10 letters opened";
+ if(lettersOpened===10)document.getElementById("letterDone").disabled=false;
 }
-function revealGift(id,btn,key){
- document.getElementById(id).style.display='block';
- btn.disabled=true;btn.textContent='Note revealed';
- giftsDone.bouquet=true;checkGifts();
+function revealBouquet(){
+ document.getElementById("bouquetNote").style.display="block";
+ document.getElementById("bouquetBtn").disabled=true;
+ document.getElementById("bouquetBtn").textContent="Note revealed";
+ giftsDone.bouquet=true;
+ checkGifts();
 }
 function openMusicBox(){
- document.getElementById('musicBoxNote').style.display='block';
- document.getElementById('musicBoxArt').textContent='♫  ♪  ♫';
- document.getElementById('musicBoxArt').style.animation='float 1s infinite';
- giftsDone.music=true;checkGifts();
+ document.getElementById("musicBoxNote").style.display="block";
+ document.getElementById("musicBoxArt").textContent="♫  ♪  ♫";
+ document.getElementById("musicBoxArt").style.animation="float 1s infinite";
+ document.getElementById("musicBoxBtn").disabled=true;
+ document.getElementById("musicBoxBtn").textContent="Music box opened";
+ giftsDone.music=true;
+ checkGifts();
 }
 function drawJarNote(){
  if(jarIndex>=4)return;
- document.getElementById('jn'+jarIndex).style.display='block';
+ document.getElementById("jn"+jarIndex).style.display="block";
  jarIndex++;
- document.getElementById('jarCount').textContent=(4-jarIndex)+' notes abhi bhi jar mein hain.';
+ document.getElementById("jarCount").textContent=(4-jarIndex)+" notes abhi bhi jar mein hain.";
  if(jarIndex===4){
-  document.getElementById('jarButton').textContent='Saare notes nikal gaye';
-  document.getElementById('jarButton').disabled=true;
-  giftsDone.jar=true;checkGifts();
+  document.getElementById("jarButton").textContent="Saare notes nikal gaye";
+  document.getElementById("jarButton").disabled=true;
+  giftsDone.jar=true;
+  checkGifts();
  }
 }
 function checkGifts(){
- document.getElementById('giftDone').disabled=!(giftsDone.bouquet&&giftsDone.music&&giftsDone.jar);
+ document.getElementById("giftDone").disabled=!(giftsDone.bouquet&&giftsDone.music&&giftsDone.jar);
 }
 const scratchMessages=[
- "Teri hasi ka screenshot toh nahi, par memory zaroor save hai.",
- "Apni random conversations kabhi boring nahi hoti.",
- "Madam, aap officially bohot special ho.",
- "More memories, more laughter, more us.",
- "Aaj ka reminder: tu appreciated hai."
+"Teri hasi ka screenshot toh nahi, par memory zaroor save hai.",
+"Apni random conversations kabhi boring nahi hoti.",
+"Madam, aap officially bohot special ho.",
+"More memories, more laughter, more us.",
+"Aaj ka reminder: tu appreciated hai."
 ];
 function makeScratchCards(){
- const grid=document.getElementById('scratchGrid');
+ const grid=document.getElementById("scratchGrid");
  scratchMessages.forEach((msg,i)=>{
-  const card=document.createElement('div');
-  card.className='scratchCard';
-  const text=document.createElement('div');
-  text.className='scratchMessage';
+  const card=document.createElement("div");
+  card.className="scratchCard";
+  const text=document.createElement("div");
+  text.className="scratchMessage";
   text.textContent=msg;
-  const canvas=document.createElement('canvas');
-  card.appendChild(text);card.appendChild(canvas);grid.appendChild(card);
-  const ctx=canvas.getContext('2d',{willReadFrequently:true});
-  function sizeCanvas(){
+  const canvas=document.createElement("canvas");
+  card.append(text,canvas);
+  grid.appendChild(card);
+  const ctx=canvas.getContext("2d",{willReadFrequently:true});
+  const colours=["#e8dafa","#d6e8fa","#f8dbe7","#f8e8b9","#dcebd8"];
+  let drawing=false,done=false,checks=0;
+  function resizeCanvas(){
    const rect=card.getBoundingClientRect();
    const dpr=window.devicePixelRatio||1;
    canvas.width=Math.round(rect.width*dpr);
    canvas.height=Math.round(rect.height*dpr);
    ctx.setTransform(dpr,0,0,dpr,0,0);
-   ctx.globalCompositeOperation='source-over';
-   ctx.fillStyle=['#e8dafa','#d6e8fa','#f8dbe7','#f8e8b9','#dcebd8'][i];
+   ctx.globalCompositeOperation="source-over";
+   ctx.fillStyle=colours[i];
    ctx.fillRect(0,0,rect.width,rect.height);
-   ctx.fillStyle='#765e80';
-   ctx.font='bold 14px Kalam';
-   ctx.textAlign='center';
-   ctx.fillText('Scratch here to reveal',rect.width/2,rect.height/2);
-   ctx.globalCompositeOperation='destination-out';
+   ctx.fillStyle="#765e80";
+   ctx.font="bold 14px Kalam";
+   ctx.textAlign="center";
+   ctx.fillText("Scratch here to reveal",rect.width/2,rect.height/2);
+   ctx.globalCompositeOperation="destination-out";
   }
-  sizeCanvas();
-  let drawing=false,lastCheck=0,done=false;
+  resizeCanvas();
   function point(e){
    const r=canvas.getBoundingClientRect();
    return {x:e.clientX-r.left,y:e.clientY-r.top};
+  }
+  function checkScratch(){
+   if(done)return;
+   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+   let cleared=0;
+   for(let k=3;k<pixels.length;k+=4){
+    if(pixels[k]<80)cleared++;
+   }
+   const ratio=cleared/(pixels.length/4);
+   if(ratio>=0.38){
+    done=true;
+    drawing=false;
+    card.classList.add("done");
+    text.style.opacity="1";
+    scratchRevealed++;
+    document.getElementById("scratchCount").textContent=scratchRevealed+" / 5 surprises revealed";
+    if(scratchRevealed===5)document.getElementById("scratchDone").disabled=false;
+   }
   }
   function scratch(e){
    if(!drawing||done)return;
    e.preventDefault();
    const p=point(e);
-   ctx.beginPath();ctx.arc(p.x,p.y,19,0,Math.PI*2);ctx.fill();
-   lastCheck++;
-   if(lastCheck%8===0)checkProgress();
+   ctx.beginPath();
+   ctx.arc(p.x,p.y,19,0,Math.PI*2);
+   ctx.fill();
+   checks++;
+   if(checks%8===0)checkScratch();
   }
-  function checkProgress(){
-   if(done)return;
-   const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-   let clear=0;
-   for(let k=3;k<data.length;k+=4){if(data[k]<80)clear++}
-   const ratio=clear/(data.length/4);
-   if(ratio>.38){
-    done=true;drawing=false;
-    card.classList.add('done');
-    text.style.opacity='1';
-    scratchRevealed++;
-    document.getElementById('scratchCount').textContent=scratchRevealed+' / 5 surprises revealed';
-    if(scratchRevealed===5)document.getElementById('scratchDone').disabled=false;
-   }
-  }
-  canvas.addEventListener('pointerdown',e=>{
+  canvas.addEventListener("pointerdown",e=>{
    if(done)return;
    drawing=true;
    canvas.setPointerCapture(e.pointerId);
    scratch(e);
   });
-  canvas.addEventListener('pointermove',scratch);
-  canvas.addEventListener('pointerup',()=>{drawing=false;checkProgress()});
-  canvas.addEventListener('pointercancel',()=>{drawing=false;checkProgress()});
+  canvas.addEventListener("pointermove",scratch);
+  canvas.addEventListener("pointerup",()=>{
+   drawing=false;
+   checkScratch();
+  });
+  canvas.addEventListener("pointercancel",()=>{
+   drawing=false;
+   checkScratch();
+  });
  });
 }
-function unlockFinal(){
- earn(6);
- unlocked=9;
- renderIndex();
- updateStars();
- alert('Saare stars collect ho gaye! Final surprise unlock ho gaya.');
- go(9);
+function restart(){
+ if(confirm("Scrapbook ko fresh start karna hai?"))location.reload();
 }
 function showFinalLetter(){
- if(stars.filter(Boolean).length<7)return;
- document.getElementById('finalLetterArea').style.display='block';
- document.getElementById('finalButton').style.display='none';
-}
-function restart(){
- if(!confirm('Scrapbook ko fresh start karna hai?'))return;
- location.reload();
+ if(stars.every(Boolean)){
+  document.getElementById("finalLetterArea").style.display="block";
+  document.getElementById("finalButton").style.display="none";
+ }
 }
 buildLetters();
 makeScratchCards();
 updateStars();
 renderIndex();
+updateNavigation();
 </script>
 </body>
 </html>
+
 
 
